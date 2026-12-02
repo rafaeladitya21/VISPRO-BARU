@@ -9,8 +9,8 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 
 /**
- * Menyimpan kiriman form "Let's talk" ke tabel Supabase (lewat REST API Supabase),
- * yang kemudian dibaca oleh aplikasi internal di Vercel.
+ * Menyimpan kiriman form "Let's talk" ke tabel Supabase `leads_web` (lewat REST API Supabase),
+ * terpisah dari tabel CRM `leads`; dibaca oleh aplikasi internal di Vercel.
  */
 class LetsTalkController extends Controller
 {
@@ -25,16 +25,8 @@ class LetsTalkController extends Controller
             return response()->json(['message' => 'Layanan sedang tidak tersedia. Silakan hubungi kami lewat WhatsApp.'], 503);
         }
 
-        // Dipetakan ke kolom tabel CRM `leads` yang sudah ada; stage memakai default tabel (HOLD).
-        // source dibatasi leads_source_check (Relasi/Instagram/Omvis/Lainnya), jadi asal website ditandai di notes.
-        $lead = [
-            'client_name' => $request->validated('full_name'),
-            'company' => $request->validated('vendor'),
-            'whatsapp' => $request->validated('whatsapp'),
-            'notes' => '[Website] '.$request->validated('message'),
-            'lead_date' => now('Asia/Jakarta')->toDateString(),
-            'source' => 'Lainnya',
-        ];
+        // Tabel khusus lead dari website (leads_web); status & created_at diisi default tabel
+        $lead = $request->safe()->only(['full_name', 'whatsapp', 'vendor', 'message']);
 
         try {
             $supabaseRequest = Http::withHeaders([

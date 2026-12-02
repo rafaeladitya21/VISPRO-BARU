@@ -25,7 +25,7 @@ class LetsTalkTest extends TestCase
         config([
             'services.supabase.url' => 'https://example-project.supabase.co',
             'services.supabase.service_role_key' => 'test-service-role-key',
-            'services.supabase.leads_table' => 'leads',
+            'services.supabase.leads_table' => 'leads_web',
         ]);
     }
 
@@ -38,16 +38,16 @@ class LetsTalkTest extends TestCase
             ->assertJson(['message' => 'Terima kasih! Pesan Anda sudah kami terima.']);
 
         Http::assertSent(function (Request $request): bool {
-            return $request->url() === 'https://example-project.supabase.co/rest/v1/leads'
+            return $request->url() === 'https://example-project.supabase.co/rest/v1/leads_web'
                 && $request->method() === 'POST'
                 && $request->hasHeader('apikey', 'test-service-role-key')
                 && $request->hasHeader('Authorization', 'Bearer test-service-role-key')
-                && $request['client_name'] === 'Budi Santoso'
-                && $request['whatsapp'] === '0812 3456 7890'
-                && $request['company'] === 'PT Contoh'
-                && $request['notes'] === '[Website] Butuh dokumentasi konser bulan depan.'
-                && $request['lead_date'] === now('Asia/Jakarta')->toDateString()
-                && $request['source'] === 'Lainnya';
+                && $request->data() === [
+                    'full_name' => 'Budi Santoso',
+                    'whatsapp' => '0812 3456 7890',
+                    'vendor' => 'PT Contoh',
+                    'message' => 'Butuh dokumentasi konser bulan depan.',
+                ];
         });
     }
 

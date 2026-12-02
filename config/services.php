@@ -48,7 +48,7 @@ return [
     'supabase' => [
         'url' => env('SUPABASE_URL'),
         'service_role_key' => env('SUPABASE_SERVICE_ROLE_KEY'),
-        'leads_table' => env('SUPABASE_LEADS_TABLE', 'leads'),
+        'leads_table' => env('SUPABASE_LEADS_TABLE', 'leads_web'),
     ],
 
 ];
