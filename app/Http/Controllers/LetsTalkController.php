@@ -31,11 +31,17 @@ class LetsTalkController extends Controller
         ];
 
         try {
-            $response = Http::withHeaders([
+            $supabaseRequest = Http::withHeaders([
                 'apikey' => $serviceRoleKey,
                 'Prefer' => 'return=minimal',
-            ])
-                ->withToken($serviceRoleKey)
+            ]);
+
+            // Kunci baru (sb_secret_...) cukup lewat header apikey; kunci lama (JWT service_role) juga sebagai Bearer
+            if (! str_starts_with($serviceRoleKey, 'sb_')) {
+                $supabaseRequest = $supabaseRequest->withToken($serviceRoleKey);
+            }
+
+            $response = $supabaseRequest
                 ->timeout(10)
                 ->post(rtrim($supabaseUrl, '/').'/rest/v1/'.config('services.supabase.leads_table'), $lead);
         } catch (ConnectionException $exception) {

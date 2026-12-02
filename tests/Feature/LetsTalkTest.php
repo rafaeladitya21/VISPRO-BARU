@@ -49,6 +49,17 @@ class LetsTalkTest extends TestCase
         });
     }
 
+    public function test_new_secret_key_is_sent_only_as_apikey_header(): void
+    {
+        config(['services.supabase.service_role_key' => 'sb_secret_test']);
+        Http::fake(['example-project.supabase.co/*' => Http::response(null, 201)]);
+
+        $this->postJson(route('lets-talk.store'), $this->validLead)->assertCreated();
+
+        Http::assertSent(fn (Request $request): bool => $request->hasHeader('apikey', 'sb_secret_test')
+            && ! $request->hasHeader('Authorization'));
+    }
+
     public function test_missing_fields_are_rejected_without_calling_supabase(): void
     {
         Http::fake();
