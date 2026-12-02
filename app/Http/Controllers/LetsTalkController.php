@@ -25,14 +25,15 @@ class LetsTalkController extends Controller
             return response()->json(['message' => 'Layanan sedang tidak tersedia. Silakan hubungi kami lewat WhatsApp.'], 503);
         }
 
-        // Dipetakan ke kolom tabel CRM `leads` yang sudah ada; stage memakai default tabel (HOLD)
+        // Dipetakan ke kolom tabel CRM `leads` yang sudah ada; stage memakai default tabel (HOLD).
+        // source dibatasi leads_source_check (Relasi/Instagram/Omvis/Lainnya), jadi asal website ditandai di notes.
         $lead = [
             'client_name' => $request->validated('full_name'),
             'company' => $request->validated('vendor'),
             'whatsapp' => $request->validated('whatsapp'),
-            'notes' => $request->validated('message'),
+            'notes' => '[Website] '.$request->validated('message'),
             'lead_date' => now('Asia/Jakarta')->toDateString(),
-            'source' => 'Website',
+            'source' => 'Lainnya',
         ];
 
         try {

@@ -45,9 +45,9 @@ class LetsTalkTest extends TestCase
                 && $request['client_name'] === 'Budi Santoso'
                 && $request['whatsapp'] === '0812 3456 7890'
                 && $request['company'] === 'PT Contoh'
-                && $request['notes'] === 'Butuh dokumentasi konser bulan depan.'
+                && $request['notes'] === '[Website] Butuh dokumentasi konser bulan depan.'
                 && $request['lead_date'] === now('Asia/Jakarta')->toDateString()
-                && $request['source'] === 'Website';
+                && $request['source'] === 'Lainnya';
         });
     }
 
