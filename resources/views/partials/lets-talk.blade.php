@@ -4,7 +4,6 @@
     Gaya: public/css/monochrome.css (bagian "Let's talk").
 --}}
 @php
-    $letsTalkWhatsappNumber = '6285746642358';
 
     /* Foto konser acak untuk galeri panel kiri (seri event musik), mis. SUNSET3.webp, FISTERIA12.webp */
     $letsTalkGalleryImages = collect(glob(public_path('images/*.webp')) ?: [])
@@ -28,7 +27,6 @@
             <div class="vp-talk-panel">
                 <img src="{{ asset('apple-touch-icon.png') }}" alt="Visual Production" class="vp-talk-logo">
                 <h2 id="vp-talk-heading" class="vp-talk-heading">Let's talk</h2>
-                <p class="vp-talk-lead">Ceritakan kebutuhan Anda, tim kami akan segera menghubungi lewat WhatsApp di <a href="https://wa.me/{{ $letsTalkWhatsappNumber }}" target="_blank" rel="noopener">+62 857-4664-2358</a>.</p>
 
                 <form class="vp-talk-form" id="vpTalkForm" action="{{ route('lets-talk.store') }}" method="POST" novalidate>
                     @csrf
