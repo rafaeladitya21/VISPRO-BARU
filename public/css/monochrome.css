@@ -118,8 +118,8 @@ p,
 .hero-typing {
     position: relative;
     isolation: isolate;
-    min-height: calc(100vh - 104px);
-    min-height: calc(100svh - 104px);
+    min-height: calc(100vh - 72px);
+    min-height: calc(100svh - 72px);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -2460,5 +2460,239 @@ textarea::placeholder {
 
     .vp-contact .vp-contact-cta::after {
         display: none;
+    }
+}
+
+/* ---------- Let's talk: split full-width (foto + kartu kutipan | form) ---------- */
+#lets-talk {
+    scroll-margin-top: 40px;
+}
+
+.vp-talk {
+    padding: 0 !important;
+    background: #f7f7f7 !important;
+}
+
+.vp-talk-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 672px;
+    overflow: hidden;
+    background: #ffffff !important;
+    touch-action: pan-y;
+}
+
+/* Warna hitam/putih kedua kolom digambar oleh canvas; kolom sendiri transparan di atasnya */
+.vp-talk-left {
+    position: relative;
+    z-index: 1;
+}
+
+/* Galeri foto portofolio berjalan di panel kiri (public/js/talk-gallery.js); bisa digeser ke samping */
+.vp-talk-left {
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.vp-talk-left.is-dragging {
+    cursor: grabbing;
+}
+
+.vp-talk-gallery {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* Grid 3D interaktif di seluruh section (public/js/talk-grid.js) */
+.vp-talk-grid-canvas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.vp-talk-right {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+    padding: 64px 32px;
+}
+
+.vp-talk-panel {
+    width: 100%;
+    max-width: 448px;
+}
+
+.vp-talk-logo {
+    display: block;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.vp-talk-heading {
+    margin: 20px 0 0;
+    font-size: 30px;
+    font-weight: 700 !important;
+    letter-spacing: -0.02em !important;
+    line-height: 1.2;
+    color: #171717 !important;
+}
+
+.vp-talk-lead {
+    margin: 12px 0 0;
+    max-width: 340px;
+    font-size: 14px;
+    font-weight: 400 !important;
+    line-height: 1.7;
+    color: #525252 !important;
+}
+
+
+.vp-talk-lead a {
+    color: #171717 !important;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    white-space: nowrap;
+}
+
+.vp-talk-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 40px;
+}
+
+.vp-talk-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.vp-talk-label {
+    font-size: 14px;
+    font-weight: 500 !important;
+    color: #171717 !important;
+}
+
+.vp-talk-field input,
+.vp-talk-field textarea {
+    width: 100%;
+    padding: 9px 16px;
+    border: 1px solid #e5e5e5 !important;
+    border-radius: 6px;
+    outline: none;
+    background: #ffffff !important;
+    font-size: 14px;
+    font-weight: 400 !important;
+    line-height: 1.4;
+    color: #171717 !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05) !important;
+    transition: border-color 0.2s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+/* Hover: kolom membesar tipis dengan bayangan hitam tipis */
+.vp-talk-field input:hover,
+.vp-talk-field textarea:hover {
+    transform: scale(1.015);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12) !important;
+}
+
+.vp-talk-field textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.vp-talk-field input:focus,
+.vp-talk-field textarea:focus {
+    border-color: #a3a3a3 !important;
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.06), 0 6px 16px rgba(0, 0, 0, 0.12) !important;
+}
+
+.vp-talk-field input::placeholder,
+.vp-talk-field textarea::placeholder {
+    color: #a3a3a3 !important;
+}
+
+.vp-talk-error {
+    margin: 0;
+    font-size: 14px;
+    color: #b42318 !important;
+}
+
+.vp-talk-success {
+    margin: 0;
+    font-size: 14px;
+    color: #067647 !important;
+}
+
+.vp-talk-submit:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.vp-talk-submit {
+    width: 100%;
+    padding: 10px 16px;
+    border: 0 !important;
+    border-radius: 6px;
+    background: #171717 !important;
+    color: #ffffff !important;
+    font-size: 14px;
+    font-weight: 600 !important;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2) !important;
+    transition: background-color 0.2s ease;
+}
+
+.vp-talk-submit:hover,
+.vp-talk-submit:focus-visible {
+    background: #404040 !important;
+}
+
+@media (max-width: 768px) {
+    .vp-talk-grid {
+        grid-template-columns: 1fr;
+        min-height: 0;
+    }
+
+    .vp-talk-left {
+        min-height: 320px;
+        padding: 48px 24px;
+    }
+
+    .vp-talk-right {
+        padding: 48px 24px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .vp-talk-field input,
+    .vp-talk-field textarea,
+    .vp-talk-submit {
+        transition: none;
+    }
+}
+
+/* Halaman Let's talk berdiri sendiri: tanpa header, satu layar penuh */
+.vp-talk-page #lets-talk,
+.vp-talk-page .vp-talk-grid {
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+@media (max-width: 768px) {
+    .vp-talk-page .vp-talk-grid {
+        min-height: 0;
     }
 }

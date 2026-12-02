@@ -41,4 +41,14 @@ return [
         'model' => env('JOINBARENG_MODEL', 'claude-opus-4-7'),
     ],
 
+    /*
+     * Supabase: tujuan data form "Let's talk" (dibaca aplikasi internal di Vercel).
+     * Kunci service role hanya dipakai di server, jangan pernah dikirim ke browser.
+     */
+    'supabase' => [
+        'url' => env('SUPABASE_URL'),
+        'service_role_key' => env('SUPABASE_SERVICE_ROLE_KEY'),
+        'leads_table' => env('SUPABASE_LEADS_TABLE', 'leads'),
+    ],
+
 ];

@@ -1,0 +1,55 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Http\Requests\StoreLetsTalkRequest;
+use Illuminate\Http\Client\ConnectionException;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
+
+/**
+ * Menyimpan kiriman form "Let's talk" ke tabel Supabase (lewat REST API Supabase),
+ * yang kemudian dibaca oleh aplikasi internal di Vercel.
+ */
+class LetsTalkController extends Controller
+{
+    public function __invoke(StoreLetsTalkRequest $request): JsonResponse
+    {
+        $supabaseUrl = config('services.supabase.url');
+        $serviceRoleKey = config('services.supabase.service_role_key');
+
+        if (blank($supabaseUrl) || blank($serviceRoleKey)) {
+            Log::error('Supabase belum dikonfigurasi: isi SUPABASE_URL dan SUPABASE_SERVICE_ROLE_KEY di .env');
+
+            return response()->json(['message' => 'Layanan sedang tidak tersedia. Silakan hubungi kami lewat WhatsApp.'], 503);
+        }
+
+        $lead = [
+            ...$request->safe()->only(['full_name', 'whatsapp', 'vendor', 'message']),
+            'source' => 'lets-talk',
+        ];
+
+        try {
+            $response = Http::withHeaders([
+                'apikey' => $serviceRoleKey,
+                'Prefer' => 'return=minimal',
+            ])
+                ->withToken($serviceRoleKey)
+                ->timeout(10)
+                ->post(rtrim($supabaseUrl, '/').'/rest/v1/'.config('services.supabase.leads_table'), $lead);
+        } catch (ConnectionException $exception) {
+            Log::error('Gagal terhubung ke Supabase', ['error' => $exception->getMessage()]);
+
+            return response()->json(['message' => 'Gagal mengirim. Silakan coba lagi.'], 502);
+        }
+
+        if ($response->failed()) {
+            Log::error('Supabase menolak data form Let\'s talk', ['status' => $response->status(), 'body' => $response->body()]);
+
+            return response()->json(['message' => 'Gagal mengirim. Silakan coba lagi.'], 502);
+        }
+
+        return response()->json(['message' => 'Terima kasih! Pesan Anda sudah kami terima.'], 201);
+    }
+}

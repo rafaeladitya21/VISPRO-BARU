@@ -18,11 +18,16 @@
     </nav>
 
     <div class="vp-actions">
-        <a href="https://wa.me/6285746642358" target="_blank" rel="noopener" class="vp-cta">
-            <span>Let's talk</span>
-            <svg class="vp-cta-arrow" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                <path d="M3.5 10.5L10.5 3.5M10.5 3.5H4.5M10.5 3.5V9.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
+        {{-- Tombol "Hover Border Gradient" (public/js/hover-border-gradient.js, gaya di public/css/header.css) --}}
+        <a href="{{ route('lets-talk') }}" class="vp-hbg" data-hover-border-gradient data-duration="1">
+            <span class="vp-hbg-content">
+                <span>Let's talk</span>
+                <svg class="vp-cta-arrow" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                    <path d="M3.5 10.5L10.5 3.5M10.5 3.5H4.5M10.5 3.5V9.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
+            <span class="vp-hbg-glow" aria-hidden="true"></span>
+            <span class="vp-hbg-mask" aria-hidden="true"></span>
         </a>
         <button type="button" class="vp-burger" aria-label="Buka menu" aria-expanded="false" aria-controls="vpMobileMenu">
             <span class="vp-burger-line"></span>
@@ -37,6 +42,8 @@
         <a href="{{ url('/') }}#lokasi">Contact</a>
     </div>
 </header>
+
+<script src="{{ asset('js/hover-border-gradient.js') }}?v={{ @filemtime(public_path('js/hover-border-gradient.js')) }}" defer></script>
 
 <script>
     (function () {
